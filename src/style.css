@@ -1,241 +1,214 @@
-@import url("https://fonts.googleapis.com/css2?family=Leckerli+One&display=swap");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* --- 1. Core Page & Global Styles --- */
-html {
-  scroll-behavior: smooth;
-  /* Removed overflow-x from here to prevent breaking sticky elements */
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
 
-body {
-  @apply bg-white dark:bg-[#0a0c10] transition-colors duration-300;
-  overflow-x: hidden; /* Moved overflow-x to body for better sticky support */
-  position: relative;
-}
+  body {
+    @apply bg-[#fafafa] dark:bg-[#07090e] text-gray-900 dark:text-gray-100 font-sans antialiased transition-colors duration-300 selection:bg-blue-600 selection:text-white;
+    overflow-x: clip;
+    position: relative;
+  }
 
-/* --- 2. Project Spacing Logic (Filtering) --- */
-.project-item.is-visible + .project-item.is-visible {
-  margin-top: 8rem;
-}
-
-@media (min-width: 768px) {
-  .project-item.is-visible + .project-item.is-visible {
-    margin-top: 24rem;
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
   }
 }
 
-/* --- 3. Project Component Styles --- */
-.project-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: grayscale(100%);
-  transition: all 1.5s cubic-bezier(0.22, 1, 0.36, 1);
-}
+@layer components {
+  /* --- Subtle Architectural Dot Pattern --- */
+  .bg-grid-pattern {
+    background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
 
-.project-item:hover .project-img {
-  filter: grayscale(0%);
-  transform: scale(1.05);
-}
+  .dark .bg-grid-pattern {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  }
 
-.project-card {
-  grid-column: span 12 / span 12;
-  z-index: 10;
-  padding: 2rem;
-  background-color: white;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
-  transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-}
+  /* --- Brand Logo --- */
+  .logo-k {
+    font-family: "Leckerli One", cursive;
+    font-weight: 400;
+    margin-right: 2px;
+    font-size: 1.45rem;
+    @apply text-blue-600 dark:text-blue-400;
+  }
 
-.dark .project-card {
-  background-color: #0d0f14;
-  border: 1px solid #1f2937;
-  box-shadow: none;
-}
+  /* --- Navigation --- */
+  .nav-link {
+    @apply relative text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-gray-950 dark:hover:text-white transition-colors duration-200;
+  }
 
-@media (min-width: 768px) {
-  .project-card {
-    grid-column: span 6 / span 6;
+  .nav-link.active {
+    @apply text-blue-600 dark:text-blue-400 font-semibold;
+  }
+
+  .nav-link.active::after {
+    content: "";
     position: absolute;
-    bottom: -6rem;
-    padding: 4rem;
+    bottom: -6px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 9999px;
+    @apply bg-blue-600 dark:bg-blue-400;
   }
-}
 
-.card-category {
-  display: block;
-  margin-bottom: 1.5rem;
-  font-size: 9px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5em;
-  color: #3b82f6;
-}
+  .mobile-link {
+    @apply transition-all duration-300 border-l-0;
+  }
 
-.card-title {
-  margin-bottom: 1.5rem;
-  font-family: ui-serif, Georgia, Cambria, serif;
-  font-size: 3rem;
-  font-style: italic;
-  line-height: 1;
-  @apply text-gray-900 dark:text-white;
-}
+  .mobile-link.active-mobile {
+    @apply text-blue-600 dark:text-blue-400 border-l-4 border-blue-600 dark:border-blue-400 pl-6 bg-gradient-to-r from-blue-50/70 dark:from-blue-950/30 to-transparent;
+  }
 
-@media (min-width: 768px) {
+  /* --- Project Gallery Cards --- */
+  .project-card {
+    @apply w-full flex flex-col overflow-hidden rounded-3xl bg-white dark:bg-[#0d111a] border border-gray-200/80 dark:border-gray-800/90 shadow-lg shadow-gray-900/[0.04] dark:shadow-black/30 hover:shadow-2xl hover:shadow-blue-950/[0.08] dark:hover:shadow-black/60 hover:border-gray-300 dark:hover:border-gray-700 hover:-translate-y-1 transition-all duration-300;
+  }
+
+  .project-card--featured {
+    @apply w-full grid grid-cols-1 lg:grid-cols-12 overflow-hidden rounded-3xl bg-white dark:bg-[#0d111a] border border-gray-200/80 dark:border-gray-800/90 shadow-xl shadow-gray-900/[0.05] dark:shadow-black/40 hover:shadow-2xl hover:border-gray-300 dark:hover:border-gray-700 transition-all duration-300;
+  }
+
+  .project-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .group:hover .project-img {
+      transform: scale(1.03);
+    }
+  }
+
+  .card-category {
+    @apply block mb-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.2em];
+  }
+
   .card-title {
-    font-size: 6rem;
+    @apply mb-2.5 font-serif italic text-3xl sm:text-4xl leading-[1.02] text-gray-950 dark:text-white;
+  }
+
+  .card-description {
+    @apply mb-5 text-sm leading-relaxed text-gray-600 dark:text-gray-300;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-1 rounded-full bg-gray-100 dark:bg-gray-800/80 border border-gray-200/70 dark:border-gray-700/70 font-mono text-[11px] font-medium text-gray-700 dark:text-gray-300;
+  }
+
+  .card-footer {
+    @apply flex flex-wrap items-center gap-4 pt-4 mt-auto border-t border-gray-100 dark:border-gray-800/80;
+  }
+
+  .link {
+    @apply inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors;
+  }
+
+  .link span {
+    transition: transform 0.25s ease;
+  }
+
+  .link:hover span {
+    transform: translate(2px, -2px);
+  }
+
+  /* --- Filter Buttons --- */
+  .filter-btn {
+    @apply inline-flex items-center gap-2.5 px-4 py-2 rounded-full text-xs font-semibold tracking-wide transition-all duration-200 border;
+  }
+
+  .filter-btn[aria-pressed="true"] {
+    @apply bg-gray-950 dark:bg-white text-white dark:text-gray-950 border-gray-950 dark:border-white shadow-sm;
+  }
+
+  .filter-btn[aria-pressed="false"] {
+    @apply bg-white dark:bg-gray-900/60 text-gray-600 dark:text-gray-400 border-gray-200 dark:border-gray-800 hover:text-gray-950 dark:hover:text-white hover:border-gray-300 dark:hover:border-gray-700;
+  }
+
+  /* --- Reveal Animations --- */
+  .reveal-hidden {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform, opacity;
+  }
+
+  .reveal-visible {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+  }
+
+  /* --- Modal, Command Palette & Toast --- */
+  .modal-backdrop {
+    @apply fixed inset-0 z-[110] flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm opacity-0 invisible pointer-events-none transition-all duration-200;
+  }
+
+  .modal-backdrop.is-open {
+    @apply opacity-100 visible pointer-events-auto;
+  }
+
+  .modal-panel {
+    @apply relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white dark:bg-[#0d111a] border border-gray-200 dark:border-gray-800 shadow-2xl transform scale-95 translate-y-4 transition-all duration-200;
+  }
+
+  .modal-backdrop.is-open .modal-panel {
+    @apply scale-100 translate-y-0;
+  }
+
+  .cmd-panel {
+    @apply relative w-full max-w-xl overflow-hidden rounded-2xl bg-white dark:bg-[#0d111a] border border-gray-200 dark:border-gray-800 shadow-2xl transform scale-95 -translate-y-2 transition-all duration-200;
+  }
+
+  .modal-backdrop.is-open .cmd-panel {
+    @apply scale-100 translate-y-0;
+  }
+
+  .cmd-item {
+    @apply w-full flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl text-left text-sm text-gray-800 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800/80 transition-colors cursor-pointer;
+  }
+
+  .cmd-item[aria-selected="true"] {
+    @apply bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300;
+  }
+
+  .toast-pill {
+    @apply fixed bottom-6 left-1/2 -translate-x-1/2 z-[120] inline-flex items-center gap-2.5 px-5 py-3 rounded-full bg-gray-950 dark:bg-white text-white dark:text-gray-950 text-xs font-semibold shadow-2xl opacity-0 translate-y-3 pointer-events-none transition-all duration-300;
+  }
+
+  .toast-pill.is-visible {
+    @apply opacity-100 translate-y-0;
   }
 }
 
-.card-description {
-  max-width: 24rem;
-  margin-bottom: 2.5rem;
-  font-size: 1.125rem;
-  line-height: 1.6;
-  font-weight: 300;
-  font-style: italic;
-  color: #6b7280;
-}
-
-.dark .card-description {
-  color: #9ca3af;
-}
-
-.badge {
-  padding: 0.25rem 0.75rem;
-  background-color: #f9fafb;
-  font-family: ui-monospace, monospace;
-  font-size: 10px;
-  text-transform: uppercase;
-  color: #4b5563;
-  @apply rounded-full;
-}
-
-.dark .badge {
-  background-color: #1f2937;
-  color: #9ca3af;
-}
-
-.card-footer {
-  display: flex;
-  padding-top: 2rem;
-  border-top: 1px solid #f3f4f6;
-}
-
-.dark .card-footer {
-  border-color: #1f2937;
-}
-
-/* --- 4. About Section & Timeline Fixes --- */
-.about-watermark {
-  @apply transition-all duration-700;
-}
-
-@media (max-width: 767px) {
-  .about-watermark {
-    font-size: 7rem !important;
-    right: -1rem !important;
-    top: 5rem !important;
+/* --- Reduced Motion --- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-}
 
-/* The vertical line fading out */
-.timeline-line-gradient {
-  background: linear-gradient(to bottom, #2563eb, #6366f1, transparent);
-}
-
-/* --- 5. Reveal Animations --- */
-.reveal-hidden {
-  opacity: 0;
-  transform: translateY(40px);
-  transition:
-    opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform, opacity;
-}
-
-.reveal-visible {
-  opacity: 1 !important;
-  transform: translateY(0) !important;
-}
-
-/* --- 6. Navigation Styles --- */
-header {
-  /* Ensure header always overrides any reveal-hidden accidental application */
-  opacity: 1 !important;
-  visibility: visible !important;
-  transform: translateY(0) !important;
-  z-index: 50;
-}
-
-.logo-k {
-  font-family: "Leckerli One", cursive;
-  font-weight: 400;
-  margin-right: 3px;
-  font-size: 1.5rem;
-  @apply text-blue-600;
-}
-
-.nav-link {
-  position: relative;
-  @apply transition-colors duration-300 text-gray-600 dark:text-gray-400;
-}
-
-.nav-link.active {
-  @apply text-blue-600 dark:text-blue-400 font-bold;
-}
-
-.nav-link.active::after {
-  content: "";
-  position: absolute;
-  bottom: -6px;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  @apply bg-blue-600 dark:bg-blue-400;
-}
-
-.mobile-link {
-  @apply transition-all duration-300 border-l-0;
-}
-
-.mobile-link.active-mobile {
-  @apply text-blue-600 dark:text-blue-400 border-l-4 border-blue-600 dark:border-blue-400 pl-6 bg-gradient-to-r from-blue-50/50 dark:from-blue-900/10 to-transparent;
-}
-
-/* --- 7. Utility Animations --- */
-@keyframes bounce-slow {
-  0%,
-  100% {
-    transform: translateY(-5%);
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
-  50% {
-    transform: translateY(0);
+
+  .reveal-hidden {
+    opacity: 1;
+    transform: none;
   }
-}
-
-.animate-bounce-slow {
-  animation: bounce-slow 3s infinite ease-in-out;
-}
-
-.link {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  @apply text-blue-600 dark:text-blue-400;
-}
-
-.link span {
-  transition: transform 0.3s ease;
-}
-
-.link:hover span {
-  transform: translateX(0.5rem);
 }

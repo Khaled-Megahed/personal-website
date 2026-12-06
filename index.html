@@ -5,991 +5,1250 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Portfolio of Khaled Megahed, a Frontend Developer crafting high-end digital experiences and scalable systems."
+      content="Portfolio of Khaled Megahed, a Frontend Developer crafting fast, accessible, and pixel-accurate web interfaces, interactive apps, and scalable UI systems."
     />
-    <title>Khaled Megahed</title>
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#07090e" media="(prefers-color-scheme: dark)" />
+    <title>Khaled Megahed — Frontend Developer</title>
 
-    <link
-      rel="apple-touch-icon"
-      sizes="180x180"
-      href="./public/apple-touch-icon.png"
+    <!-- Open Graph & Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Khaled Megahed — Frontend Developer" />
+    <meta
+      property="og:description"
+      content="Frontend Developer crafting fast, accessible, and pixel-accurate web interfaces, interactive apps, and scalable UI systems."
     />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="./public/favicon/favicon-32x32.png"
+    <meta property="og:image" content="/imgs/personal_img.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Khaled Megahed — Frontend Developer" />
+    <meta
+      name="twitter:description"
+      content="Frontend Developer crafting fast, accessible, and pixel-accurate web interfaces, interactive apps, and scalable UI systems."
     />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="16x16"
-      href="./public/favicon/favicon-16x16.png"
-    />
-    <link rel="manifest" href="./public/favicon/site.webmanifest" />
+    <meta name="twitter:image" content="/imgs/personal_img.webp" />
 
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Khaled Megahed",
+        "jobTitle": "Frontend Developer",
+        "email": "mailto:khaled00megahed@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Mansoura",
+          "addressCountry": "EG"
+        },
+        "sameAs": [
+          "https://github.com/Khaled-Megahed",
+          "https://www.linkedin.com/in/khaled-megahed0"
+        ]
+      }
+    </script>
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png" />
+    <link rel="icon" href="/favicon/favicon.ico" />
+    <link rel="manifest" href="/favicon/site.webmanifest" />
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Leckerli+One&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Leckerli+One&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
 
-    <link
-      rel="preload"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-      as="style"
-      onload="
-        this.onload = null;
-        this.rel = 'stylesheet';
-      "
-      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
-        crossorigin="anonymous"
-        referrerpolicy="no-referrer"
-      />
-    </noscript>
+    <!-- Prevent Theme Flash (FOUC) -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          if (stored === "dark" || (!stored && prefersDark)) {
+            document.documentElement.classList.add("dark");
+          } else {
+            document.documentElement.classList.remove("dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
 
     <link rel="stylesheet" href="./src/style.css" />
   </head>
-  <body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
-    <header
-      class="bg-white/30 dark:bg-black/30 text-black dark:text-white backdrop-blur-md sticky top-0 z-50 border-b border-white/20 dark:border-white/10 shadow-lg shadow-blue-300/20 dark:shadow-none"
+  <body>
+    <!-- Skip Link -->
+    <a
+      href="#home"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[130] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-blue-600 focus:text-white focus:text-sm focus:font-semibold focus:shadow-lg"
     >
-      <div class="max-w-7xl mx-auto flex items-center justify-between p-4 px-6">
-        <div class="w-48">
-          <a
-            href="#"
-            class="font-bold text-lg tracking-tighter hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-          >
-            <span class="text-blue-600 logo-k">K</span>haled Megahed
-          </a>
-        </div>
+      Skip to main content
+    </a>
 
-        <nav class="hidden md:block">
-          <ul class="flex space-x-8 items-center font-medium">
-            <li>
-              <a
-                href="#home"
-                class="nav-link hover:text-blue-500 transition-colors duration-300 active"
-                >Home</a
-              >
-            </li>
-            <li>
-              <a
-                href="#about"
-                class="nav-link hover:text-blue-500 transition-colors duration-300"
-                >About</a
-              >
-            </li>
-            <li>
-              <a
-                href="#projects"
-                class="nav-link hover:text-blue-500 transition-colors duration-300"
-                >Projects</a
-              >
-            </li>
-            <li>
-              <a
-                href="#services"
-                class="nav-link hover:text-blue-500 transition-colors duration-300"
-                >Services</a
-              >
-            </li>
-            <li>
-              <a
-                href="#contact"
-                class="nav-link hover:text-blue-500 transition-colors duration-300"
-                >Contact</a
-              >
-            </li>
+    <!-- Scroll Progress Bar -->
+    <div
+      aria-hidden="true"
+      class="fixed top-0 left-0 right-0 h-[2px] z-[105] pointer-events-none bg-transparent"
+    >
+      <div
+        id="scroll-progress"
+        class="h-full w-0 bg-gradient-to-r from-blue-600 via-indigo-500 to-cyan-400 transition-[width] duration-75"
+      ></div>
+    </div>
+
+    <!-- Header -->
+    <header
+      class="sticky top-0 z-[95] bg-white/75 dark:bg-[#07090e]/75 backdrop-blur-xl border-b border-gray-200/70 dark:border-white/10 transition-colors duration-300"
+    >
+      <div class="w-full max-w-[1440px] mx-auto flex items-center justify-between px-6 sm:px-10 lg:px-12 py-3.5">
+        <a
+          href="#home"
+          class="font-bold text-lg tracking-tight text-gray-950 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors shrink-0"
+        >
+          <span class="logo-k">K</span>haled Megahed
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:block">
+          <ul class="flex items-center gap-8">
+            <li><a href="#home" class="nav-link active">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="#services" class="nav-link">Services</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
           </ul>
         </nav>
 
-        <div class="w-48 flex justify-end items-center gap-4">
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <button
+            id="cmd-trigger"
+            type="button"
+            aria-label="Open quick search command palette"
+            class="hidden lg:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gray-100/90 dark:bg-gray-900/80 border border-gray-200/80 dark:border-gray-800 text-xs text-gray-500 dark:text-gray-400 hover:text-gray-950 dark:hover:text-white hover:border-gray-300 dark:hover:border-gray-700 transition-colors"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path stroke-linecap="round" d="M21 21l-4.35-4.35" />
+            </svg>
+            <span>Quick Jump</span>
+            <kbd class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300">
+              Ctrl K
+            </kbd>
+          </button>
+
+          <a
+            href="https://github.com/Khaled-Megahed"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub Profile"
+            class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full text-gray-600 dark:text-gray-300 hover:text-gray-950 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800/80 border border-transparent hover:border-gray-200 dark:hover:border-gray-700 transition-all"
+          >
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+              />
+            </svg>
+          </a>
+
           <button
             id="dark-toggle"
-            class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors border border-transparent dark:border-white/10"
-            aria-label="Toggle Theme"
+            type="button"
+            aria-label="Toggle dark mode"
+            aria-pressed="false"
+            class="inline-flex items-center justify-center w-9 h-9 rounded-full text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800/80 border border-gray-200/80 dark:border-gray-800 transition-all"
           >
-            <span class="dark:hidden">🌙</span>
-            <span class="hidden dark:block">☀️</span>
+            <svg
+              class="w-4 h-4 dark:hidden"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"
+              />
+            </svg>
+            <svg
+              class="w-4 h-4 hidden dark:block"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                stroke-linecap="round"
+                d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"
+              />
+            </svg>
           </button>
+
           <a
-            class="hidden bg-gray-300 dark:bg-gray-700 text-gray-500 dark:text-gray-400 px-6 py-2 rounded-full text-[10px] uppercase font-bold tracking-widest transition-all shadow-none pointer-events-none cursor-not-allowed md:block"
+            href="#contact"
+            class="hidden md:inline-flex items-center gap-2 px-5 py-2 rounded-full bg-gray-950 dark:bg-blue-600 text-white text-xs font-semibold tracking-wide hover:bg-blue-600 dark:hover:bg-blue-500 transition-colors shadow-sm"
           >
-            CV
+            Let's Talk
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+            </svg>
           </a>
 
           <button
             id="menu-btn"
-            class="group flex md:hidden flex-col justify-center items-center w-10 h-10 space-y-1.5 z-[100] relative cursor-pointer focus:outline-none"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            class="flex md:hidden flex-col justify-center items-center w-10 h-10 space-y-1.5 z-[100] relative cursor-pointer rounded-xl"
           >
             <span
               id="line1"
-              class="block w-6 h-0.5 bg-black dark:bg-white transition-all duration-300"
+              class="block w-6 h-0.5 bg-gray-950 dark:bg-white transition-all duration-300"
             ></span>
             <span
               id="line2"
-              class="block w-6 h-0.5 bg-black dark:bg-white transition-all duration-300"
+              class="block w-6 h-0.5 bg-gray-950 dark:bg-white transition-all duration-300"
             ></span>
             <span
               id="line3"
-              class="block w-6 h-0.5 bg-black dark:bg-white transition-all duration-300"
+              class="block w-6 h-0.5 bg-gray-950 dark:bg-white transition-all duration-300"
             ></span>
           </button>
         </div>
       </div>
     </header>
 
+    <!-- Mobile Navigation Drawer -->
     <div
       id="mobile-menu"
-      class="fixed inset-0 z-[90] flex justify-end opacity-0 pointer-events-none transition-all duration-500 ease-in-out"
+      aria-hidden="true"
+      class="fixed inset-0 z-[90] flex justify-end opacity-0 invisible pointer-events-none transition-all duration-300 ease-in-out"
     >
       <div
         id="overlay"
-        class="fixed inset-0 bg-black/10 dark:bg-black/40 backdrop-blur-md transition-opacity duration-300"
+        class="fixed inset-0 bg-black/25 dark:bg-black/60 backdrop-blur-md transition-opacity duration-300"
       ></div>
 
       <nav
         id="mobile-nav"
-        class="relative w-full h-screen bg-white/95 dark:bg-gray-900/95 flex flex-col items-center justify-center p-8 text-black dark:text-white"
+        aria-label="Mobile navigation"
+        class="relative w-full h-screen bg-white/95 dark:bg-[#07090e]/95 flex flex-col items-center justify-center p-8 text-gray-950 dark:text-white"
       >
-        <ul class="text-center space-y-8">
+        <ul class="text-center space-y-6 w-full max-w-xs">
           <li>
             <a
               href="#home"
-              class="mobile-link text-4xl font-bold tracking-tighter hover:text-blue-600 block uppercase"
+              class="mobile-link text-3xl font-bold tracking-tight hover:text-blue-600 dark:hover:text-blue-400 block py-1"
               >Home</a
             >
           </li>
           <li>
             <a
               href="#about"
-              class="mobile-link text-4xl font-bold tracking-tighter hover:text-blue-600 block uppercase"
+              class="mobile-link text-3xl font-bold tracking-tight hover:text-blue-600 dark:hover:text-blue-400 block py-1"
               >About</a
             >
           </li>
           <li>
             <a
               href="#projects"
-              class="mobile-link text-4xl font-bold tracking-tighter hover:text-blue-600 block uppercase"
+              class="mobile-link text-3xl font-bold tracking-tight hover:text-blue-600 dark:hover:text-blue-400 block py-1"
               >Projects</a
             >
           </li>
           <li>
             <a
               href="#services"
-              class="mobile-link text-4xl font-bold tracking-tighter hover:text-blue-600 block uppercase"
+              class="mobile-link text-3xl font-bold tracking-tight hover:text-blue-600 dark:hover:text-blue-400 block py-1"
               >Services</a
             >
           </li>
           <li>
             <a
               href="#contact"
-              class="mobile-link text-4xl font-bold tracking-tighter hover:text-blue-600 block uppercase"
+              class="mobile-link text-3xl font-bold tracking-tight hover:text-blue-600 dark:hover:text-blue-400 block py-1"
               >Contact</a
             >
           </li>
-          <li class="pt-6">
+          <li class="pt-4">
             <a
-              class="bg-gray-300 dark:bg-gray-800 text-gray-500 dark:text-gray-500 px-10 py-4 rounded-full text-xs uppercase font-bold tracking-widest transition-all shadow-none pointer-events-none cursor-not-allowed inline-block"
+              href="#contact"
+              class="mobile-link inline-flex items-center justify-center gap-2 w-full px-8 py-3.5 rounded-full bg-gray-950 dark:bg-blue-600 text-white text-sm font-semibold tracking-wide"
             >
-              CV
+              Let's Talk
             </a>
+          </li>
+          <li class="pt-4 flex items-center justify-center gap-6 text-xs font-mono uppercase tracking-widest text-gray-500 dark:text-gray-400">
+            <a
+              href="https://github.com/Khaled-Megahed"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-blue-600 dark:hover:text-blue-400"
+              >GitHub ↗</a
+            >
+            <a
+              href="https://www.linkedin.com/in/khaled-megahed0"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-blue-600 dark:hover:text-blue-400"
+              >LinkedIn ↗</a
+            >
           </li>
         </ul>
       </nav>
     </div>
 
-    <main class="text-black dark:text-white">
+    <main>
+      <!-- Section 1: Hero (Never hidden by reveal-hidden) -->
       <section
         id="home"
-        class="relative min-h-screen flex items-center overflow-hidden pt-12 pb-16 px-6 sm:pt-16 lg:pb-0"
+        class="relative min-h-[calc(100vh-65px)] flex flex-col justify-center overflow-hidden pt-12 pb-16 px-6 sm:px-10 lg:px-12 bg-grid-pattern"
       >
         <div
-          class="absolute top-0 -left-4 w-72 h-72 bg-blue-400/20 dark:bg-blue-600/10 rounded-full blur-[120px] pointer-events-none"
+          aria-hidden="true"
+          class="absolute -top-24 -left-16 w-80 h-80 bg-blue-500/15 dark:bg-blue-600/15 rounded-full blur-[120px] pointer-events-none"
         ></div>
         <div
-          class="absolute bottom-10 right-0 w-96 h-96 bg-indigo-400/20 dark:bg-indigo-600/10 rounded-full blur-[120px] pointer-events-none"
+          aria-hidden="true"
+          class="absolute bottom-0 right-0 w-96 h-96 bg-indigo-500/15 dark:bg-indigo-600/15 rounded-full blur-[130px] pointer-events-none"
         ></div>
 
-        <div
-          class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center mt-14 sm:mt-0"
-        >
-          <div
-            class="relative flex justify-center items-center order-1 lg:order-2 w-full mb-12 lg:mb-0 z-20 -mt-16 lg:-mt-24"
-          >
-            <div
-              class="relative w-80 h-80 sm:w-96 sm:h-96 lg:w-[450px] lg:h-[450px]"
-            >
+        <div class="w-full max-w-[1440px] mx-auto relative z-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+            <!-- Hero Copy -->
+            <div class="lg:col-span-7 order-2 lg:order-1 flex flex-col items-center text-center lg:items-start lg:text-left">
               <div
-                class="absolute inset-0 rounded-full bg-blue-500/40 blur-3xl animate-pulse"
-              ></div>
-              <div
-                class="absolute inset-[-15px] rounded-full border-2 border-blue-400/40 dark:border-blue-500/40 animate-[spin_8s_linear_infinite]"
-              ></div>
-              <div
-                class="absolute inset-[-30px] rounded-full border-2 border-dashed border-indigo-400/30 dark:border-indigo-500/30 animate-[spin_12s_linear_infinite_reverse]"
-              ></div>
-
-              <div
-                class="absolute inset-0 rounded-full bg-white dark:bg-gray-800 p-2 shadow-[0_0_40px_rgba(59,130,246,0.6)]"
+                class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 text-xs font-semibold tracking-wide mb-6 border border-blue-200/80 dark:border-blue-800/70"
               >
-                <img
-                  fetchpriority="high"
-                  src="./public/imgs/personal_img.webp"
-                  alt="Khaled Megahed"
-                  class="w-full h-full object-cover rounded-full bg-gray-100 dark:bg-gray-700"
-                />
+                <span class="relative flex h-2 w-2">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                </span>
+                Available for freelance &amp; full-time roles
+              </div>
+
+              <h1
+                class="text-5xl sm:text-6xl md:text-7xl xl:text-[5.25rem] font-extrabold tracking-tight leading-[1.03] mb-6 text-gray-950 dark:text-white"
+              >
+                Crafting
+                <span class="font-serif italic font-normal text-blue-600 dark:text-blue-400">Digital</span>
+                <br class="hidden sm:block" />
+                Mastery.
+              </h1>
+
+              <p class="text-base sm:text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-xl leading-relaxed mb-8">
+                I’m
+                <span class="font-semibold text-gray-950 dark:text-white">Khaled Megahed</span>, a
+                Frontend Developer building fast, accessible, and pixel-accurate web interfaces
+                that turn thoughtful design into scalable digital products.
+              </p>
+
+              <!-- Primary & Secondary CTAs -->
+              <div class="flex flex-col sm:flex-row gap-3.5 w-full sm:w-auto mb-6">
+                <a
+                  href="#projects"
+                  class="group inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-gray-950 dark:bg-blue-600 text-white font-semibold text-sm transition-all hover:bg-blue-600 dark:hover:bg-blue-500 hover:-translate-y-0.5 shadow-lg shadow-blue-600/15"
+                >
+                  <span>View Selected Work</span>
+                  <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+                  </svg>
+                </a>
+                <a
+                  href="#contact"
+                  class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-white dark:bg-[#0d111a] text-gray-900 dark:text-white border border-gray-200 dark:border-gray-800 font-semibold text-sm transition-all hover:border-gray-300 dark:hover:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-900"
+                >
+                  Start a Project
+                </a>
+              </div>
+
+              <!-- Quick Social Links -->
+              <div class="flex flex-wrap items-center justify-center lg:justify-start gap-5 text-xs font-mono uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-10">
+                <a
+                  href="https://github.com/Khaled-Megahed"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                >
+                  GitHub <span aria-hidden="true">↗</span>
+                </a>
+                <span aria-hidden="true" class="text-gray-300 dark:text-gray-700">/</span>
+                <a
+                  href="https://www.linkedin.com/in/khaled-megahed0"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                >
+                  LinkedIn <span aria-hidden="true">↗</span>
+                </a>
+                <span aria-hidden="true" class="text-gray-300 dark:text-gray-700">/</span>
+                <a
+                  href="mailto:khaled00megahed@gmail.com"
+                  class="inline-flex items-center gap-1.5 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                >
+                  Email <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+
+              <!-- Core Stack Strip -->
+              <div class="w-full pt-7 border-t border-gray-200/80 dark:border-gray-800/80">
+                <p class="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-gray-500 dark:text-gray-400 mb-3.5">
+                  Core Stack &amp; Tools
+                </p>
+                <div class="flex flex-wrap justify-center lg:justify-start gap-2">
+                  <span class="badge">React</span>
+                  <span class="badge">TypeScript</span>
+                  <span class="badge">JavaScript</span>
+                  <span class="badge">Tailwind CSS</span>
+                  <span class="badge">Vite</span>
+                  <span class="badge">HTML5 / CSS3</span>
+                  <span class="badge">Jest</span>
+                  <span class="badge">Figma</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hero Portrait -->
+            <div class="lg:col-span-5 order-1 lg:order-2 flex flex-col items-center justify-center relative">
+              <div class="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-[410px] lg:h-[410px]">
+                <div
+                  aria-hidden="true"
+                  class="absolute inset-2 rounded-full bg-blue-500/25 dark:bg-blue-500/30 blur-3xl animate-pulse"
+                ></div>
+                <div
+                  aria-hidden="true"
+                  class="absolute inset-[-12px] rounded-full border border-blue-400/35 dark:border-blue-500/35 animate-[spin_10s_linear_infinite]"
+                ></div>
+                <div
+                  aria-hidden="true"
+                  class="absolute inset-[-24px] rounded-full border border-dashed border-indigo-400/30 dark:border-indigo-400/25 animate-[spin_16s_linear_infinite_reverse]"
+                ></div>
+
+                <div
+                  class="relative w-full h-full rounded-full bg-white dark:bg-gray-900 p-2 border border-gray-200/80 dark:border-gray-800 shadow-[0_20px_60px_-15px_rgba(37,99,235,0.35)]"
+                >
+                  <img
+                    fetchpriority="high"
+                    width="450"
+                    height="450"
+                    src="./src/assets/imgs/personal_img.webp"
+                    alt="Portrait of Khaled Megahed"
+                    class="w-full h-full object-cover rounded-full bg-gray-100 dark:bg-gray-800"
+                  />
+                </div>
+
+                <div
+                  class="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap px-4 py-1.5 rounded-full bg-white/95 dark:bg-[#0d111a]/95 backdrop-blur-md border border-gray-200 dark:border-gray-800 shadow-lg font-mono text-[11px] text-gray-700 dark:text-gray-300"
+                >
+                  Mansoura, EG · Working Worldwide
+                </div>
               </div>
             </div>
           </div>
 
-          <div
-            class="z-10 order-2 lg:order-1 flex flex-col items-center text-center lg:items-start lg:text-left"
-          >
-            <div
-              class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-xs font-bold tracking-widest uppercase mb-6 border border-blue-200 dark:border-blue-800"
-            >
-              <span class="relative flex h-2 w-2">
-                <span
-                  class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"
-                ></span>
-                <span
-                  class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"
-                ></span>
+          <!-- Credibility Pillars Strip -->
+          <div class="mt-16 pt-8 border-t border-gray-200/70 dark:border-gray-800/80 grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div class="flex items-start gap-3">
+              <span class="mt-0.5 inline-flex items-center justify-center w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM14 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zM14 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z" />
+                </svg>
               </span>
-              Available for new projects
+              <div>
+                <h2 class="text-sm font-semibold text-gray-950 dark:text-white">8+ Shipped Web Projects</h2>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">AI apps, interactive platforms, SaaS landings, and storefronts.</p>
+              </div>
             </div>
 
-            <h1
-              class="text-5xl sm:text-6xl md:text-8xl font-black tracking-tight leading-[1.1] md:leading-[0.9] mb-6 md:mb-8 text-black dark:text-white"
-            >
-              Crafting<br class="hidden md:block" />
-              <span class="text-blue-600 dark:text-blue-500">Digital</span>
-              Mastery.
-            </h1>
-
-            <p
-              class="text-base sm:text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-lg leading-relaxed mb-8 md:mb-10"
-            >
-              I’m
-              <span class="font-semibold text-black dark:text-white"
-                >Khaled Megahed</span
-              >, a Frontend Developer focused on building high-end interfaces
-              that blend aesthetic precision with technical excellence.
-            </p>
-
-            <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-              <a
-                href="#projects"
-                class="group relative px-8 py-4 bg-gray-900 dark:bg-blue-600 text-white rounded-2xl font-bold transition-all hover:scale-105 active:scale-95 shadow-xl shadow-blue-500/20 overflow-hidden text-center w-full sm:w-auto"
-              >
-                <span class="relative z-10">View My Work</span>
-                <div
-                  class="absolute inset-0 bg-gradient-to-r from-blue-600 to-indigo-600 opacity-0 group-hover:opacity-100 transition-opacity"
-                ></div>
-              </a>
-              <a
-                href="#contact"
-                class="px-8 py-4 bg-white dark:bg-gray-800 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-700 rounded-2xl font-bold transition-all hover:bg-gray-50 dark:hover:bg-gray-700 text-center w-full sm:w-auto"
-              >
-                Let's Collaborate
-              </a>
+            <div class="flex items-start gap-3">
+              <span class="mt-0.5 inline-flex items-center justify-center w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </span>
+              <div>
+                <h2 class="text-sm font-semibold text-gray-950 dark:text-white">React · WASM · Modern UI</h2>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">From clean MVC Vanilla JS to React + WebAssembly tools.</p>
+              </div>
             </div>
 
-            <div
-              class="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800 flex flex-col sm:flex-row items-center gap-6 mb-10 w-full"
-            >
-              <p
-                class="text-sm font-bold uppercase tracking-widest text-gray-400"
-              >
-                Main Stack <span class="hidden sm:inline-block ml-2">|</span>
-              </p>
-              <div
-                class="flex flex-wrap justify-center sm:justify-start gap-6 items-center text-3xl"
-              >
-                <span
-                  title="HTML5"
-                  class="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center transition-transform duration-300 hover:scale-125 hover:-translate-y-1 cursor-pointer"
-                >
-                  <svg
-                    class="w-full h-full text-[#E34F26] drop-shadow-md"
-                    fill="currentColor"
-                    viewBox="0 0 384 512"
-                  >
-                    <path
-                      d="M0 32L34.9 427.8 191.5 480 349.1 427.8 384 32 0 32zM308.2 159.9l-183.8 0 4.1 49.4 175.6 0-13.6 148.4-97.9 27 0 .3-1.1 0-98.7-27.3-6-75.8 47.7 0 3.5 38.1 53.5 14.5 53.7-14.5 6-62.2-166.9 0-12.8-145.6 241.1 0-4.4 47.7z"
-                    />
-                  </svg>
-                </span>
-                <span
-                  title="CSS3"
-                  class="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center transition-transform duration-300 hover:scale-125 hover:-translate-y-1 cursor-pointer"
-                >
-                  <svg
-                    class="w-full h-full text-[#1572B6] drop-shadow-md"
-                    fill="currentColor"
-                    viewBox="0 0 384 512"
-                  >
-                    <path
-                      d="M0 32L34.9 427.8 192 480 349.1 427.8 384 32 0 32zm313.1 80l-4.8 47.3-115.3 49.3-.3 .1 111.5 0-12.8 146.6-98.2 28.7-98.8-29.2-6.4-73.9 48.9 0 3.2 38.3 52.6 13.3 54.7-15.4 3.7-61.6-166.3-.5 0-.1-.2 .1-3.6-46.3 112.1-46.7 6.5-2.7-122.9 0-5.8-47.3 242.2 0z"
-                    />
-                  </svg>
-                </span>
-                <span
-                  title="JavaScript"
-                  class="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center transition-transform duration-300 hover:scale-125 hover:-translate-y-1 cursor-pointer"
-                >
-                  <svg
-                    class="w-full h-full text-[#F7DF1E] drop-shadow-md"
-                    fill="currentColor"
-                    viewBox="0 0 448 512"
-                  >
-                    <path
-                      d="M0 32l0 448 448 0 0-448-448 0zM243.8 381.4c0 43.6-25.6 63.5-62.9 63.5-33.7 0-53.2-17.4-63.2-38.5L152 385.7c6.6 11.7 12.6 21.6 27.1 21.6 13.8 0 22.6-5.4 22.6-26.5l0-143.1 42.1 0 0 143.7zm99.6 63.5c-39.1 0-64.4-18.6-76.7-43L301 382.1c9 14.7 20.8 25.6 41.5 25.6 17.4 0 28.6-8.7 28.6-20.8 0-14.4-11.4-19.5-30.7-28l-10.5-4.5c-30.4-12.9-50.5-29.2-50.5-63.5 0-31.6 24.1-55.6 61.6-55.6 26.8 0 46 9.3 59.8 33.7L368 290c-7.2-12.9-15-18-27.1-18-12.3 0-20.1 7.8-20.1 18 0 12.6 7.8 17.7 25.9 25.6l10.5 4.5c35.8 15.3 55.9 31 55.9 66.2 0 37.8-29.8 58.6-69.7 58.6z"
-                    />
-                  </svg>
-                </span>
-                <span
-                  title="Tailwind"
-                  class="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center transition-transform duration-300 hover:scale-125 hover:-translate-y-1 cursor-pointer"
-                >
-                  <svg
-                    class="w-full h-full text-[#06B6D4] drop-shadow-md"
-                    fill="currentColor"
-                    viewBox="0 0 640 512"
-                  >
-                    <path
-                      d="M320 64c-85.3 0-138.7 42.7-160 128 32-42.7 69.3-58.7 112-48 24.3 6.1 41.7 23.8 61 43.3 31.4 31.8 67.7 68.7 147 68.7 85.3 0 138.7-42.7 160-128-32 42.7-69.3 58.7-112 48-24.3-6.1-41.7-23.8-61-43.3-31.4-31.8-67.7-68.7-147-68.7zM160 256c-85.3 0-138.7 42.7-160 128 32-42.7 69.3-58.7 112-48 24.3 6.1 41.7 23.8 61 43.3 31.4 31.8 67.7 68.7 147 68.7 85.3 0 138.7-42.7 160-128-32 42.7-69.3 58.7-112 48-24.3-6.1-41.7-23.8-61-43.3-31.4-31.8-67.7-68.7-147-68.7z"
-                    />
-                  </svg>
-                </span>
-                <span
-                  title="TypeScript"
-                  class="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center transition-transform duration-300 hover:scale-125 hover:-translate-y-1 cursor-pointer"
-                >
-                  <svg
-                    class="w-full h-full text-[#3178C6] drop-shadow-md"
-                    fill="currentColor"
-                    viewBox="0 0 448 512"
-                  >
-                    <path
-                      d="M16.8 32l414.4 0c9.3 0 16.8 7.5 16.8 16.8l0 414.4c0 9.3-7.5 16.8-16.8 16.8L16.8 480C7.5 480 0 472.5 0 463.2L0 48.8C0 39.5 7.5 32 16.8 32zM249 270.3l0-36.7-159.4 0 0 36.7 56.9 0 0 163.6 45.3 0 0-163.6 57.2 0zm18.1 159.3c7.3 3.7 15.9 6.5 25.9 8.4s20.5 2.8 31.5 2.8c10.8 0 21-1 30.7-3.1s18.2-5.4 25.5-10.1 13.1-10.9 17.4-18.4 6.4-17 6.4-28.2c0-8.1-1.2-15.2-3.7-21.3s-5.9-11.5-10.5-16.3-10.1-9-16.5-12.8-13.7-7.3-21.7-10.7c-5.9-2.4-11.2-4.8-15.9-7.1s-8.7-4.6-11.9-7-5.8-4.9-7.6-7.5-2.7-5.7-2.7-9c0-3.1 .8-5.8 2.4-8.3s3.8-4.6 6.7-6.4 6.5-3.1 10.7-4.1 8.9-1.5 14.1-1.5c3.7 0 7.7 .3 11.9 .8s8.4 1.4 12.6 2.6 8.3 2.6 12.3 4.4 7.7 3.8 11 6.1l0-41.8c-6.8-2.6-14.3-4.5-22.4-5.8s-17.4-1.9-27.9-1.9c-10.7 0-20.8 1.1-30.4 3.4s-18 5.8-25.2 10.7-13 11-17.2 18.5-6.3 16.5-6.3 26.9c0 13.3 3.9 24.7 11.6 34.1s19.5 17.4 35.2 23.9c6.2 2.5 11.9 5 17.3 7.4s10 4.9 13.8 7.5 7 5.4 9.2 8.5 3.4 6.6 3.4 10.5c0 2.9-.7 5.6-2.1 8s-3.5 4.6-6.4 6.4-6.4 3.2-10.7 4.3-9.3 1.5-15 1.5c-9.7 0-19.4-1.7-28.9-5.1s-18.4-8.5-26.6-15.3l0 44.7z"
-                    />
-                  </svg>
-                </span>
+            <div class="flex items-start gap-3">
+              <span class="mt-0.5 inline-flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </span>
+              <div>
+                <h2 class="text-sm font-semibold text-gray-950 dark:text-white">Performance &amp; Accessibility</h2>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Semantic HTML, keyboard navigation, and Core Web Vitals.</p>
               </div>
             </div>
           </div>
         </div>
       </section>
+
+      <!-- Section 2: About / Evolution -->
       <section
         id="about"
-        class="reveal-hidden py-16 md:py-24 px-6 relative bg-white dark:bg-[#0a0c10] overflow-hidden"
+        data-reveal
+        class="reveal-hidden py-24 md:py-32 px-6 sm:px-10 lg:px-12 relative bg-white dark:bg-[#0a0d14] border-t border-gray-200/70 dark:border-gray-900 overflow-hidden"
       >
         <div
-          class="absolute -right-10 md:-right-20 top-10 md:top-20 text-7xl md:text-[12rem] font-black text-gray-100/50 dark:text-gray-900/10 select-none pointer-events-none uppercase tracking-tighter z-0"
+          aria-hidden="true"
+          class="hidden sm:block absolute -right-10 md:-right-16 top-12 text-8xl md:text-[11rem] font-extrabold text-gray-100 dark:text-gray-900/40 select-none pointer-events-none uppercase tracking-tighter z-0"
         >
           Story
         </div>
 
-        <div class="max-w-6xl mx-auto relative z-10">
-          <div class="mb-12 md:mb-24 text-center md:text-left">
-            <h2
-              class="text-4xl md:text-8xl font-black tracking-tighter text-gray-900 dark:text-white leading-none"
-            >
+        <div class="w-full max-w-[1440px] mx-auto relative z-10">
+          <div class="mb-16 md:mb-24 text-center md:text-left">
+            <p class="font-mono text-xs uppercase tracking-[0.25em] text-blue-600 dark:text-blue-400 mb-3">
+              Background
+            </p>
+            <h2 class="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight text-gray-950 dark:text-white leading-none">
               My
-              <span
-                class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-500"
+              <span class="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-500 dark:from-blue-400 dark:to-indigo-400"
                 >Evolution.</span
               >
             </h2>
-            <div
-              class="mt-4 md:mt-6 flex items-center gap-4 justify-center md:justify-start"
-            >
-              <div class="hidden sm:block h-[2px] w-12 bg-blue-600"></div>
-              <p
-                class="text-gray-500 font-medium tracking-wide uppercase text-[10px] md:text-sm"
-              >
-                The journey from "Hello World" to architecting systems
+            <div class="mt-5 flex items-center gap-4 justify-center md:justify-start">
+              <div class="hidden sm:block h-[2px] w-10 bg-blue-600 dark:bg-blue-400"></div>
+              <p class="text-gray-500 dark:text-gray-400 font-mono uppercase tracking-wider text-xs">
+                From first lines of code to scalable frontend architecture
               </p>
             </div>
           </div>
 
           <div class="relative ml-2 md:ml-0">
             <div
-              class="absolute left-0 md:left-1/2 md:-translate-x-1/2 top-0 h-full w-[2px] bg-gradient-to-b from-blue-600 via-indigo-500 to-transparent opacity-20 dark:opacity-40"
+              aria-hidden="true"
+              class="absolute left-0 md:left-1/2 md:-translate-x-1/2 top-0 h-full w-[2px] bg-gradient-to-b from-blue-600 via-indigo-500 to-transparent opacity-25 dark:opacity-45"
             ></div>
 
-            <div
-              class="mb-12 md:mb-32 relative flex flex-col md:flex-row items-center"
-            >
+            <!-- Step 01 -->
+            <div class="mb-12 md:mb-24 relative flex flex-col md:flex-row items-center">
               <div
-                class="absolute left-[-9px] md:left-1/2 md:-translate-x-1/2 top-0 w-4 h-4 rounded-full bg-blue-600 ring-4 ring-white dark:ring-[#0a0c10] shadow-[0_0_20px_rgba(37,99,235,0.6)] z-10"
+                aria-hidden="true"
+                class="absolute left-[-7px] md:left-1/2 md:-translate-x-1/2 top-6 w-4 h-4 rounded-full bg-blue-600 ring-4 ring-white dark:ring-[#0a0d14] shadow-[0_0_20px_rgba(37,99,235,0.6)] z-10"
               ></div>
-              <div class="md:w-1/2 md:pr-16 pl-8 md:pl-0 md:text-right">
-                <div
-                  class="p-5 md:p-8 rounded-2xl md:rounded-3xl bg-gray-50 dark:bg-gray-900/50 border border-gray-100 dark:border-gray-800 hover:border-blue-500/30 transition-all group"
-                >
-                  <span
-                    class="text-[10px] md:text-xs font-black text-blue-500 uppercase tracking-[0.3em]"
-                    >01</span
-                  >
-                  <h3
-                    class="text-lg md:text-3xl font-bold mt-1 md:mt-2 mb-3 md:mb-4 text-gray-900 dark:text-white group-hover:text-blue-600 transition-colors"
-                  >
+              <div class="w-full md:w-1/2 md:pr-14 pl-8 md:pl-0 md:text-right">
+                <div class="p-6 md:p-8 rounded-2xl md:rounded-3xl bg-gray-50 dark:bg-[#0f1420] border border-gray-200/80 dark:border-gray-800 hover:border-blue-500/40 transition-all group">
+                  <span class="font-mono text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-[0.25em]">01</span>
+                  <h3 class="text-xl md:text-2xl font-bold mt-2 mb-3 text-gray-950 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                     The Spark of Curiosity
                   </h3>
-
-                  <p
-                    class="block md:hidden text-gray-600 dark:text-gray-400 leading-relaxed italic text-sm border-l-4 border-blue-600/30 pl-4"
-                  >
-                    "What if I could build my own game?" Seeing characters move
-                    because of my code turned curiosity into a passion for logic
-                    and interactive experiences.
-                  </p>
-                  <p
-                    class="hidden md:block text-gray-600 dark:text-gray-400 leading-relaxed italic text-lg border-r-4 border-blue-600/30 pr-4"
-                  >
-                    "It started with a simple idea: what if I could build my own
-                    game? Watching characters move because of code I wrote
-                    changed everything." What began as curiosity about game
-                    development quickly became a passion for programming.
+                  <p class="text-gray-600 dark:text-gray-300 leading-relaxed text-sm md:text-base border-l-4 md:border-l-0 md:border-r-4 border-blue-600/35 pl-4 md:pl-0 md:pr-4">
+                    “What if I could build my own game?” Seeing characters respond to code I wrote
+                    turned early curiosity into a lasting passion for programming logic and
+                    interactive experiences.
                   </p>
                 </div>
               </div>
               <div class="hidden md:block md:w-1/2"></div>
             </div>
 
-            <div
-              class="mb-12 md:mb-32 relative flex flex-col md:flex-row items-center"
-            >
+            <!-- Step 02 -->
+            <div class="mb-12 md:mb-24 relative flex flex-col md:flex-row items-center">
               <div
-                class="absolute left-[-9px] md:left-1/2 md:-translate-x-1/2 top-0 w-4 h-4 rounded-full bg-indigo-500 ring-4 ring-white dark:ring-[#0a0c10] shadow-[0_0_20px_rgba(99,102,241,0.6)] z-10"
+                aria-hidden="true"
+                class="absolute left-[-7px] md:left-1/2 md:-translate-x-1/2 top-6 w-4 h-4 rounded-full bg-indigo-500 ring-4 ring-white dark:ring-[#0a0d14] shadow-[0_0_20px_rgba(99,102,241,0.6)] z-10"
               ></div>
               <div class="hidden md:block md:w-1/2"></div>
-              <div class="md:w-1/2 pl-8 md:pl-16">
-                <div
-                  class="p-5 md:p-8 rounded-2xl md:rounded-3xl bg-gray-50 dark:bg-gray-900/50 border border-gray-100 dark:border-gray-800 hover:border-indigo-500/30 transition-all group"
-                >
-                  <span
-                    class="text-[10px] md:text-xs font-black text-indigo-500 uppercase tracking-[0.3em]"
-                    >02</span
-                  >
-                  <h3
-                    class="text-lg md:text-3xl font-bold mt-1 md:mt-2 mb-3 md:mb-4 text-gray-900 dark:text-white group-hover:text-indigo-500 transition-colors"
-                  >
+              <div class="w-full md:w-1/2 pl-8 md:pl-14">
+                <div class="p-6 md:p-8 rounded-2xl md:rounded-3xl bg-gray-50 dark:bg-[#0f1420] border border-gray-200/80 dark:border-gray-800 hover:border-indigo-500/40 transition-all group">
+                  <span class="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-[0.25em]">02</span>
+                  <h3 class="text-xl md:text-2xl font-bold mt-2 mb-3 text-gray-950 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
                     The Found Path
                   </h3>
-
-                  <p
-                    class="block md:hidden text-gray-600 dark:text-gray-400 leading-relaxed text-sm border-l-4 border-indigo-600/30 pl-4"
-                  >
-                    I discovered web development and the browser became my
-                    playground. I dove into JavaScript and React to understand
-                    how to make a site feel alive.
-                  </p>
-                  <p
-                    class="hidden md:block text-gray-600 dark:text-gray-400 leading-relaxed text-base border-l-4 border-indigo-600/30 pl-4"
-                  >
-                    Then I discovered web development — and something just felt
-                    right. The browser became my new playground. Instead of
-                    building worlds inside a game, I was building experiences
-                    anyone could access with a single click.
+                  <p class="text-gray-600 dark:text-gray-300 leading-relaxed text-sm md:text-base border-l-4 border-indigo-600/35 pl-4">
+                    Discovering web development made the browser my playground. I dove deep into
+                    JavaScript, TypeScript, Tailwind CSS, and React to craft interfaces that feel
+                    alive and anyone can open with a single click.
                   </p>
                 </div>
               </div>
             </div>
 
+            <!-- Step 03 -->
             <div class="relative flex flex-col md:flex-row items-center">
               <div
-                class="absolute left-[-9px] md:left-1/2 md:-translate-x-1/2 top-0 w-4 h-4 rounded-full bg-green-500 ring-4 ring-white dark:ring-[#0a0c10] shadow-[0_0_20_rgba(34,197,94,0.6)] z-10"
+                aria-hidden="true"
+                class="absolute left-[-7px] md:left-1/2 md:-translate-x-1/2 top-6 w-4 h-4 rounded-full bg-emerald-500 ring-4 ring-white dark:ring-[#0a0d14] shadow-[0_0_20px_rgba(34,197,94,0.6)] z-10"
               ></div>
-              <div class="md:w-1/2 md:pr-16 pl-8 md:pl-0 md:text-right">
-                <div
-                  class="p-6 md:p-8 rounded-2xl md:rounded-3xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white shadow-xl shadow-blue-500/20"
-                >
-                  <span
-                    class="text-[10px] md:text-xs font-black text-blue-200 uppercase tracking-[0.3em]"
-                    >03</span
-                  >
-                  <h3
-                    class="text-lg md:text-3xl font-bold mt-1 md:mt-2 mb-3 md:mb-4"
-                  >
+              <div class="w-full md:w-1/2 md:pr-14 pl-8 md:pl-0 md:text-right">
+                <div class="p-6 md:p-8 rounded-2xl md:rounded-3xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white shadow-xl shadow-blue-600/20">
+                  <span class="font-mono text-xs font-bold text-blue-200 uppercase tracking-[0.25em]">03</span>
+                  <h3 class="text-xl md:text-2xl font-bold mt-2 mb-3">
                     From Curiosity to Clarity
                   </h3>
-
-                  <p
-                    class="block md:hidden opacity-90 leading-relaxed text-[11px]"
-                  >
-                    Today, I bridge design and engineering to architect scalable
-                    systems. I engineer high-performance experiences optimized
-                    for growth and future-proof foundations.
+                  <p class="text-blue-50/95 leading-relaxed text-sm md:text-base">
+                    Today, I bridge design and engineering—architecting clean, responsive, and
+                    maintainable frontend systems built for speed, clarity, and long-term growth.
                   </p>
-                  <p class="hidden md:block opacity-90 leading-relaxed text-sm">
-                    Today, I bridge the gap between design and engineering. What
-                    began as curiosity has evolved into a mission: architecting
-                    scalable systems from the ground up.
-                  </p>
-
                   <a
                     href="#contact"
-                    class="inline-flex items-center gap-2 mt-4 md:mt-6 text-[10px] md:text-sm font-bold bg-white text-blue-600 px-5 py-2.5 md:px-6 md:py-3 rounded-xl hover:bg-gray-100 transition-all active:scale-95"
+                    class="inline-flex items-center gap-2 mt-6 text-xs md:text-sm font-semibold bg-white text-blue-700 px-5 py-2.5 rounded-xl hover:bg-blue-50 transition-all active:scale-95"
                   >
-                    Start a new chapter <i class="fa-solid fa-arrow-right"></i>
+                    <span>Start a new chapter</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+                    </svg>
                   </a>
                 </div>
               </div>
               <div class="hidden md:block md:w-1/2"></div>
             </div>
           </div>
+
+          <!-- Frontend Toolkit & Standards Strip -->
+          <div class="mt-20 pt-10 border-t border-gray-200/80 dark:border-gray-800/80">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+              <p class="font-mono text-xs uppercase tracking-[0.2em] text-gray-500 dark:text-gray-400">
+                Engineering Standards
+              </p>
+              <p class="text-xs text-gray-500 dark:text-gray-400">
+                Every interface is built with production maintainability in mind.
+              </p>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+              <div class="px-4 py-3 rounded-2xl bg-gray-50 dark:bg-[#0f1420] border border-gray-200/70 dark:border-gray-800 text-xs font-semibold text-gray-800 dark:text-gray-200 text-center">
+                Component Architecture
+              </div>
+              <div class="px-4 py-3 rounded-2xl bg-gray-50 dark:bg-[#0f1420] border border-gray-200/70 dark:border-gray-800 text-xs font-semibold text-gray-800 dark:text-gray-200 text-center">
+                Design Systems
+              </div>
+              <div class="px-4 py-3 rounded-2xl bg-gray-50 dark:bg-[#0f1420] border border-gray-200/70 dark:border-gray-800 text-xs font-semibold text-gray-800 dark:text-gray-200 text-center">
+                Core Web Vitals
+              </div>
+              <div class="px-4 py-3 rounded-2xl bg-gray-50 dark:bg-[#0f1420] border border-gray-200/70 dark:border-gray-800 text-xs font-semibold text-gray-800 dark:text-gray-200 text-center">
+                WCAG Accessibility
+              </div>
+              <div class="px-4 py-3 rounded-2xl bg-gray-50 dark:bg-[#0f1420] border border-gray-200/70 dark:border-gray-800 text-xs font-semibold text-gray-800 dark:text-gray-200 text-center">
+                Motion &amp; Micro-UI
+              </div>
+              <div class="px-4 py-3 rounded-2xl bg-gray-50 dark:bg-[#0f1420] border border-gray-200/70 dark:border-gray-800 text-xs font-semibold text-gray-800 dark:text-gray-200 text-center">
+                Responsive Craft
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section id="projects" class="py-32 px-6 transition-colors duration-500">
-        <div class="max-w-7xl mx-auto">
-          <div
-            class="flex flex-col mb-24 border-b border-black dark:border-white pb-12"
-          >
-            <div
-              class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16"
-            >
-              <h2
-                class="text-7xl md:text-[12rem] font-serif italic leading-none tracking-tighter"
+      <!-- Section 3: Projects -->
+      <section
+        id="projects"
+        data-reveal
+        class="reveal-hidden py-24 md:py-32 px-6 sm:px-10 lg:px-12 border-t border-gray-200/70 dark:border-gray-900"
+      >
+        <div class="w-full max-w-[1440px] mx-auto">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-10 mb-12 md:mb-16 border-b border-gray-200 dark:border-gray-800">
+            <div>
+              <p class="font-mono text-xs uppercase tracking-[0.25em] text-blue-600 dark:text-blue-400 mb-3">
+                Portfolio
+              </p>
+              <h2 class="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight text-gray-950 dark:text-white leading-none">
+                Selected
+                <span class="font-serif italic font-normal text-blue-600 dark:text-blue-400">Projects.</span>
+              </h2>
+              <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 mt-4 max-w-lg">
+                Interactive web apps, engineering prototypes, and high-converting landing pages shipped on GitHub &amp; Vercel.
+              </p>
+            </div>
+
+            <!-- Filter Bar -->
+            <div role="group" aria-label="Filter projects by category" class="flex flex-wrap gap-2.5">
+              <button
+                type="button"
+                data-filter="all"
+                aria-pressed="true"
+                class="filter-btn"
               >
-                Projects
+                <span>All Work</span>
+                <span class="font-mono text-[11px] opacity-70">(8)</span>
+              </button>
+              <button
+                type="button"
+                data-filter="app"
+                aria-pressed="false"
+                class="filter-btn"
+              >
+                <span>Web Apps</span>
+                <span class="font-mono text-[11px] opacity-70">(4)</span>
+              </button>
+              <button
+                type="button"
+                data-filter="landing"
+                aria-pressed="false"
+                class="filter-btn"
+              >
+                <span>Landing Pages</span>
+                <span class="font-mono text-[11px] opacity-70">(4)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Symmetrical Featured + 2-Column Project Gallery (rendered by src/script.js) -->
+          <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8"></div>
+
+          <!-- Open-Source GitHub Callout Bar -->
+          <div class="mt-12 p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#0d111a] border border-gray-200/80 dark:border-gray-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white shrink-0">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                  />
+                </svg>
+              </span>
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-gray-950 dark:text-white">
+                  Explore more code &amp; experiments on GitHub
+                </h3>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                  Browse source repositories, commit history, and frontend prototypes.
+                </p>
+              </div>
+            </div>
+            <a
+              href="https://github.com/Khaled-Megahed"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-gray-950 dark:bg-white text-white dark:text-gray-950 text-xs font-semibold hover:bg-blue-600 dark:hover:bg-blue-500 dark:hover:text-white transition-colors shrink-0"
+            >
+              <span>github.com/Khaled-Megahed</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Services & Process -->
+      <section
+        id="services"
+        data-reveal
+        class="reveal-hidden py-24 md:py-32 px-6 sm:px-10 lg:px-12 bg-white dark:bg-[#0a0d14] border-t border-gray-200/70 dark:border-gray-900"
+      >
+        <div class="w-full max-w-[1440px] mx-auto">
+          <div class="mb-16 md:mb-20 flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+              <p class="font-mono text-xs uppercase tracking-[0.25em] text-blue-600 dark:text-blue-400 mb-3">
+                Capabilities
+              </p>
+              <h2 class="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight text-gray-950 dark:text-white leading-none">
+                The
+                <span class="font-serif italic font-normal text-blue-600 dark:text-blue-400">Services.</span>
               </h2>
             </div>
-
-            <div class="flex flex-wrap gap-x-12 gap-y-6 items-center">
-              <button
-                onclick="filterProjects('all')"
-                class="filter-btn group flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.3em] transition-all duration-300 border-b-2 border-black dark:border-white pb-2"
-              >
-                All Work
-                <span class="text-[8px] opacity-40 group-hover:opacity-100"
-                  >(4)</span
-                >
-              </button>
-              <button
-                onclick="filterProjects('landing')"
-                class="filter-btn group flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.3em] text-gray-400 hover:text-black dark:hover:text-white transition-all duration-300 border-b-2 border-transparent pb-2"
-              >
-                Landing Pages
-                <span class="text-[8px] opacity-40 group-hover:opacity-100"
-                  >(3)</span
-                >
-              </button>
-              <button
-                onclick="filterProjects('other')"
-                class="filter-btn group flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.3em] text-gray-400 hover:text-black dark:hover:text-white transition-all duration-300 border-b-2 border-transparent pb-2"
-              >
-                Other
-                <span class="text-[8px] opacity-40 group-hover:opacity-100"
-                  >(1)</span
-                >
-              </button>
-            </div>
+            <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 max-w-md">
+              Focused frontend engineering tailored for startups, agencies, and founders who care about execution quality.
+            </p>
           </div>
 
-          <div id="projects-container" class="relative">
-            <div
-              class="project-item is-visible relative grid grid-cols-12 gap-4 group transition-all duration-1000"
-              data-category="other"
-            >
-              <div
-                class="col-span-12 md:col-span-8 overflow-hidden aspect-[16/10] bg-gray-100 dark:bg-gray-900"
-              >
-                <img
-                  src="./public/imgs/AZM.webp"
-                  alt="Azm"
-                  class="project-img"
-                />
-              </div>
-              <div class="project-card md:-right-12">
-                <span class="card-category text-blue-600"
-                  >System Architecture</span
-                >
-                <h3 class="card-title">Azm</h3>
-                <p class="card-description text-right border-r-2 pr-8">
-                  "Transforming simple lists into strategic roadmaps."
-                </p>
-
-                <div class="card-footer justify-end">
-                  <a
-                    href="https://azm-app.netlify.app/"
-                    target="_blank"
-                    class="link"
-                    >Live Demo <span>→</span></a
-                  >
-                </div>
-              </div>
-            </div>
-
-            <div
-              class="project-item is-visible relative grid grid-cols-12 gap-4 group transition-all duration-1000"
-              data-category="landing"
-            >
-              <div
-                class="col-span-12 md:col-span-8 md:col-start-5 overflow-hidden aspect-[16/10] bg-gray-100 dark:bg-gray-900"
-              >
-                <img
-                  src="./public/imgs/veloce.webp"
-                  alt="Veloce"
-                  class="project-img"
-                />
-              </div>
-              <div class="project-card md:-left-12">
-                <span class="card-category text-purple-600">AI Automation</span>
-                <h3 class="card-title">Veloce.ai</h3>
-                <p class="card-description border-l-2 pl-8">
-                  High-speed startup identity focused on glassmorphism.
-                </p>
-
-                <div class="card-footer">
-                  <a
-                    target="_blank"
-                    href="https://veloce0ai.netlify.app/"
-                    class="link"
-                    >Live Demo <span>→</span></a
-                  >
-                </div>
-              </div>
-            </div>
-
-            <div
-              class="project-item is-visible relative grid grid-cols-12 gap-4 group transition-all duration-1000"
-              data-category="landing"
-            >
-              <div
-                class="col-span-12 md:col-span-8 overflow-hidden aspect-[16/10] bg-gray-100 dark:bg-gray-900"
-              >
-                <img
-                  src="./public/imgs/the green market.webp"
-                  alt="Green Market"
-                  class="project-img"
-                />
-              </div>
-              <div class="project-card md:-right-12">
-                <span class="card-category text-emerald-600"
-                  >E-Commerce UI</span
-                >
-                <h3 class="card-title">Green Market</h3>
-                <p class="card-description text-right border-r-2 pr-8">
-                  Connecting farm-to-table through an organic aesthetic.
-                </p>
-
-                <div class="card-footer justify-end">
-                  <a
-                    target="_blank"
-                    href="https://thegreen-market.netlify.app/"
-                    class="link"
-                    >Live Demo <span>→</span></a
-                  >
-                </div>
-              </div>
-            </div>
-
-            <div
-              class="project-item is-visible relative grid grid-cols-12 gap-4 group transition-all duration-1000"
-              data-category="landing"
-            >
-              <div
-                class="col-span-12 md:col-span-8 md:col-start-5 overflow-hidden aspect-[16/10] bg-gray-100 dark:bg-gray-900"
-              >
-                <img
-                  src="./public/imgs/the peak club.webp"
-                  alt="Peek Club"
-                  class="project-img"
-                />
-              </div>
-              <div class="project-card md:-left-12">
-                <span class="card-category text-amber-600">Luxury UX</span>
-                <h3 class="card-title">Peek Club</h3>
-                <p class="card-description border-l-2 pl-8">
-                  Premium lifestyle membership platform with immersive visuals.
-                </p>
-
-                <div class="card-footer">
-                  <a
-                    target="_blank"
-                    href="https://the-peak-club.netlify.app/"
-                    class="link"
-                    >Live Demo <span>→</span></a
-                  >
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="services" class="py-32 px-6 bg-white dark:bg-[#0a0c10]">
-        <div class="max-w-7xl mx-auto">
-          <div class="mb-24">
-            <h2
-              class="text-7xl md:text-9xl font-serif italic mt-4 tracking-tighter"
-            >
-              The Services.
-            </h2>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
-            <div
-              class="group border-t border-black dark:border-white pt-10 transition-all duration-500"
-            >
-              <h3 class="text-4xl font-serif italic mb-6">
-                design to <br />code.
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            <div class="group p-8 rounded-3xl bg-gray-50 dark:bg-[#0f1420] border border-gray-200/80 dark:border-gray-800 hover:border-blue-500/40 hover:-translate-y-1 transition-all duration-300">
+              <span class="font-mono text-xs font-bold text-blue-600 dark:text-blue-400 tracking-widest">01</span>
+              <h3 class="text-3xl sm:text-4xl font-serif italic mt-4 mb-4 text-gray-950 dark:text-white">
+                Design to Code.
               </h3>
-              <p class="text-sm text-gray-500 leading-relaxed mb-8">
-                Specializing in pixel-perfect implementation. I take your
-                <strong>Figma</strong> designs and translate them into clean,
-                semantic, and high-performance codebases.
+              <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-8">
+                Specializing in pixel-accurate implementation. I translate your
+                <strong class="text-gray-950 dark:text-white">Figma</strong> designs into clean,
+                semantic, and high-performance frontend codebases.
               </p>
-              <ul
-                class="space-y-2 text-[10px] font-bold uppercase tracking-widest text-gray-400"
-              >
+              <ul class="space-y-2.5 text-xs font-mono uppercase tracking-wider text-gray-600 dark:text-gray-400 pt-5 border-t border-gray-200/70 dark:border-gray-800">
                 <li>→ Responsive Layouts</li>
                 <li>→ Interaction Logic</li>
                 <li>→ Pixel Fidelity</li>
               </ul>
             </div>
 
-            <div
-              class="group border-t border-black dark:border-white pt-10 md:mt-32 transition-all duration-500"
-            >
-              <h3 class="text-4xl font-serif italic mb-6">
-                landing <br />pages.
+            <div class="group p-8 rounded-3xl bg-gray-50 dark:bg-[#0f1420] border border-gray-200/80 dark:border-gray-800 hover:border-indigo-500/40 hover:-translate-y-1 transition-all duration-300">
+              <span class="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400 tracking-widest">02</span>
+              <h3 class="text-3xl sm:text-4xl font-serif italic mt-4 mb-4 text-gray-950 dark:text-white">
+                Landing Pages.
               </h3>
-              <p class="text-sm text-gray-500 leading-relaxed mb-8">
-                Building high-impact <strong>Landing Pages</strong> designed to
-                convert. Focused on sub-second load times and an impeccable
-                first impression.
+              <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-8">
+                Building high-impact <strong class="text-gray-950 dark:text-white">Landing Pages</strong> designed to
+                convert—focused on sub-second load times and an unforgettable first impression.
               </p>
-              <ul
-                class="space-y-2 text-[10px] font-bold uppercase tracking-widest text-gray-400"
-              >
+              <ul class="space-y-2.5 text-xs font-mono uppercase tracking-wider text-gray-600 dark:text-gray-400 pt-5 border-t border-gray-200/70 dark:border-gray-800">
                 <li>→ Conversion Focus</li>
                 <li>→ Motion Branding</li>
                 <li>→ SEO Optimization</li>
               </ul>
             </div>
 
-            <div
-              class="group border-t border-black dark:border-white pt-10 transition-all duration-500"
-            >
-              <h3 class="text-4xl font-serif italic mb-6">
-                websites <br />Refinement.
+            <div class="group p-8 rounded-3xl bg-gray-50 dark:bg-[#0f1420] border border-gray-200/80 dark:border-gray-800 hover:border-emerald-500/40 hover:-translate-y-1 transition-all duration-300">
+              <span class="font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400 tracking-widest">03</span>
+              <h3 class="text-3xl sm:text-4xl font-serif italic mt-4 mb-4 text-gray-950 dark:text-white">
+                Website Refinement.
               </h3>
-              <p class="text-sm text-gray-500 leading-relaxed mb-8">
-                Maintaining and <strong>Refactoring</strong> existing sites.
-                From technical audits to feature expansions, I ensure your
-                system evolves without design debt.
+              <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-8">
+                Maintaining and <strong class="text-gray-950 dark:text-white">Refactoring</strong> existing sites.
+                From technical audits to UI upgrades, I ensure your frontend evolves without design debt.
               </p>
-              <ul
-                class="space-y-2 text-[10px] font-bold uppercase tracking-widest text-gray-400"
-              >
+              <ul class="space-y-2.5 text-xs font-mono uppercase tracking-wider text-gray-600 dark:text-gray-400 pt-5 border-t border-gray-200/70 dark:border-gray-800">
                 <li>→ Technical Audits</li>
                 <li>→ UI Enhancements</li>
                 <li>→ Code Refactoring</li>
               </ul>
             </div>
           </div>
-        </div>
-      </section>
 
-      <section
-        id="contact"
-        class="py-32 px-6 bg-[#fcfcfc] dark:bg-[#0a0c10] overflow-hidden relative"
-      >
-        <div class="max-w-7xl mx-auto">
-          <div class="relative">
-            <h2
-              class="text-[10rem] md:text-[22rem] font-serif italic text-gray-100 dark:text-gray-900/50 leading-none select-none absolute -top-32 -left-10 z-0 opacity-50 pointer-events-none"
-            >
-              Connect.
-            </h2>
-
-            <div
-              class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-20 items-end"
-            >
+          <!-- How I Work 4-Step Workflow -->
+          <div class="mt-12 p-6 sm:p-8 rounded-3xl bg-gray-50/80 dark:bg-[#0f1420] border border-gray-200/80 dark:border-gray-800">
+            <p class="font-mono text-xs uppercase tracking-[0.22em] text-gray-500 dark:text-gray-400 mb-6">
+              How I Work
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               <div>
-                <h3
-                  class="text-6xl md:text-8xl font-serif italic mb-12 tracking-tighter text-gray-900 dark:text-white"
-                >
-                  Let's build the <br />foundation.
-                </h3>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-10">
-                  <a
-                    href="mailto:khaled00megahed@gmail.com"
-                    class="group block"
-                  >
-                    <span
-                      class="text-xs font-mono text-gray-400 uppercase tracking-widest block mb-2"
-                      >Email</span
-                    >
-                    <p
-                      class="text-xl font-medium group-hover:text-blue-600 transition-colors truncate dark:text-gray-200"
-                    >
-                      khaled00Megahed@gmail.com
-                    </p>
-                  </a>
-
-                  <div class="group block">
-                    <span
-                      class="text-xs font-mono text-gray-400 uppercase tracking-widest block mb-2"
-                      >Social</span
-                    >
-                    <a
-                      href="https://www.linkedin.com/in/khaled-megahed0"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="text-xl font-medium group-hover:text-blue-600 transition-colors dark:text-gray-200"
-                    >
-                      LinkedIn
-                    </a>
-                  </div>
-
-                  <div class="sm:col-span-2 mt-4">
-                    <span
-                      class="text-xs font-mono text-gray-400 uppercase tracking-widest block mb-6"
-                      >Freelance Platforms</span
-                    >
-                    <div class="flex flex-wrap gap-x-8 gap-y-4">
-                      <a
-                        href="https://www.upwork.com/freelancers/~018100558f8cf38181"
-                        target="_blank"
-                        class="group flex items-center gap-2 text-sm font-bold uppercase tracking-widest hover:text-green-600 transition-colors dark:text-gray-300"
-                      >
-                        Upwork
-                        <span
-                          class="text-[10px] transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
-                          >↗</span
-                        >
-                      </a>
-                      <a
-                        href="https://mostaql.com/u/Khaled_Megahed0"
-                        target="_blank"
-                        class="group flex items-center gap-2 text-sm font-bold uppercase tracking-widest hover:text-blue-500 transition-colors dark:text-gray-300"
-                      >
-                        Mostaql
-                        <span
-                          class="text-[10px] transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
-                          >↗</span
-                        >
-                      </a>
-                      <a
-                        href="https://khamsat.com/user/khaled_megahed0"
-                        target="_blank"
-                        class="group flex items-center gap-2 text-sm font-bold uppercase tracking-widest hover:text-orange-500 transition-colors dark:text-gray-300"
-                      >
-                        Khamsat
-                        <span
-                          class="text-[10px] transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
-                          >↗</span
-                        >
-                      </a>
-                    </div>
-                  </div>
-                </div>
+                <span class="font-mono text-xs font-bold text-blue-600 dark:text-blue-400">01</span>
+                <h4 class="text-sm font-bold text-gray-950 dark:text-white mt-1">Discover &amp; Scope</h4>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Align on goals, target audience, and technical requirements.</p>
               </div>
-
-              <div
-                class="border-l border-gray-200 dark:border-gray-800 pl-8 md:pl-12 pb-2"
-              >
-                <p
-                  class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed mb-12 max-w-xs font-light"
-                >
-                  Currently accepting select freelance commissions and full-time
-                  frontend opportunities. Based in
-                  <strong class="text-gray-900 dark:text-gray-200"
-                    >Mansoura, Egypt</strong
-                  >, working worldwide.
-                </p>
-
-                <div class="flex flex-col gap-3">
-                  <div class="flex items-center gap-3">
-                    <span class="relative flex h-2 w-2">
-                      <span
-                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"
-                      ></span>
-                      <span
-                        class="relative inline-flex rounded-full h-2 w-2 bg-green-500"
-                      ></span>
-                    </span>
-                    <span
-                      class="text-[10px] font-mono uppercase tracking-widest dark:text-gray-300"
-                    >
-                      Available for new projects
-                    </span>
-                  </div>
-                  <div
-                    class="text-[10px] font-mono text-gray-400 uppercase tracking-widest"
-                  >
-                    Timezone: GMT+2 (Cairo)
-                  </div>
-                </div>
+              <div>
+                <span class="font-mono text-xs font-bold text-blue-600 dark:text-blue-400">02</span>
+                <h4 class="text-sm font-bold text-gray-950 dark:text-white mt-1">UI Architecture</h4>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Structure reusable components, tokens, and responsive grids.</p>
+              </div>
+              <div>
+                <span class="font-mono text-xs font-bold text-blue-600 dark:text-blue-400">03</span>
+                <h4 class="text-sm font-bold text-gray-950 dark:text-white mt-1">Clean Implementation</h4>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Build accessible, semantic UI with thoughtful motion.</p>
+              </div>
+              <div>
+                <span class="font-mono text-xs font-bold text-blue-600 dark:text-blue-400">04</span>
+                <h4 class="text-sm font-bold text-gray-950 dark:text-white mt-1">QA, Speed &amp; Launch</h4>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Audit Core Web Vitals, cross-device polish, and deploy.</p>
               </div>
             </div>
           </div>
         </div>
       </section>
-    </main>
-    <footer
-      class="py-12 px-6 border-t border-gray-100 dark:border-gray-900 bg-white dark:bg-[#0a0c10]"
-    >
-      <div
-        class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6"
+
+      <!-- Section 5: Contact -->
+      <section
+        id="contact"
+        data-reveal
+        class="reveal-hidden py-24 md:py-32 px-6 sm:px-10 lg:px-12 bg-[#fafafa] dark:bg-[#07090e] border-t border-gray-200/70 dark:border-gray-900 overflow-hidden relative bg-grid-pattern"
       >
+        <div class="w-full max-w-[1440px] mx-auto relative z-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            <!-- Left Column: Direct Channels & Availability -->
+            <div class="lg:col-span-6">
+              <p class="font-mono text-xs uppercase tracking-[0.25em] text-blue-600 dark:text-blue-400 mb-3">
+                Connect
+              </p>
+              <h2 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-gray-950 dark:text-white leading-[1.08] mb-6">
+                Let's build the
+                <span class="font-serif italic font-normal text-blue-600 dark:text-blue-400">foundation.</span>
+              </h2>
+              <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed max-w-md mb-10">
+                Currently accepting select freelance commissions and full-time frontend opportunities.
+                Based in <strong class="text-gray-950 dark:text-white">Mansoura, Egypt</strong>, working worldwide.
+              </p>
+
+              <!-- Direct Email + Copy Button -->
+              <div class="p-5 rounded-2xl bg-white dark:bg-[#0d111a] border border-gray-200/80 dark:border-gray-800 mb-6">
+                <span class="font-mono text-[11px] text-gray-500 dark:text-gray-400 uppercase tracking-widest block mb-2">
+                  Direct Email
+                </span>
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <a
+                    href="mailto:khaled00megahed@gmail.com"
+                    class="text-base sm:text-lg font-semibold text-gray-950 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors break-all"
+                  >
+                    khaled00megahed@gmail.com
+                  </a>
+                  <button
+                    id="copy-email-btn"
+                    type="button"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-blue-600 hover:text-white dark:hover:bg-blue-600 text-xs font-semibold text-gray-800 dark:text-gray-200 transition-colors shrink-0"
+                  >
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                      <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+                    </svg>
+                    <span id="copy-email-label">Copy</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Social & Freelance Platforms -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                <div class="p-5 rounded-2xl bg-white dark:bg-[#0d111a] border border-gray-200/80 dark:border-gray-800">
+                  <span class="font-mono text-[11px] text-gray-500 dark:text-gray-400 uppercase tracking-widest block mb-3">
+                    Social
+                  </span>
+                  <div class="flex flex-wrap gap-4">
+                    <a
+                      href="https://github.com/Khaled-Megahed"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-sm font-semibold text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                    >
+                      GitHub ↗
+                    </a>
+                    <a
+                      href="https://www.linkedin.com/in/khaled-megahed0"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-sm font-semibold text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                    >
+                      LinkedIn ↗
+                    </a>
+                  </div>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-white dark:bg-[#0d111a] border border-gray-200/80 dark:border-gray-800">
+                  <span class="font-mono text-[11px] text-gray-500 dark:text-gray-400 uppercase tracking-widest block mb-3">
+                    Freelance Platforms
+                  </span>
+                  <div class="flex flex-wrap gap-x-4 gap-y-2">
+                    <a
+                      href="https://www.upwork.com/freelancers/~018100558f8cf38181"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-xs font-bold uppercase tracking-wider text-gray-800 dark:text-gray-200 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                    >
+                      Upwork ↗
+                    </a>
+                    <a
+                      href="https://mostaql.com/u/Khaled_Megahed0"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-xs font-bold uppercase tracking-wider text-gray-800 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                    >
+                      Mostaql ↗
+                    </a>
+                    <a
+                      href="https://khamsat.com/user/khaled_megahed0"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-xs font-bold uppercase tracking-wider text-gray-800 dark:text-gray-200 hover:text-orange-600 dark:hover:text-orange-400 transition-colors"
+                    >
+                      Khamsat ↗
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Status & Cairo Time -->
+              <div class="p-5 rounded-2xl bg-white dark:bg-[#0d111a] border border-gray-200/80 dark:border-gray-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                  </span>
+                  <span class="font-mono text-xs uppercase tracking-wider text-gray-800 dark:text-gray-200">
+                    Available for new projects
+                  </span>
+                </div>
+                <div id="cairo-time" class="font-mono text-xs text-gray-500 dark:text-gray-400">
+                  GMT+2 · Cairo
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Project Inquiry Form -->
+            <div class="lg:col-span-6">
+              <form
+                id="contact-form"
+                class="p-6 sm:p-8 md:p-10 rounded-3xl bg-white dark:bg-[#0d111a] border border-gray-200/80 dark:border-gray-800 shadow-xl shadow-gray-900/[0.04] dark:shadow-black/40 space-y-5"
+              >
+                <div>
+                  <h3 class="text-xl font-bold text-gray-950 dark:text-white">Send a Project Brief</h3>
+                  <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                    Tell me what you’re building and I’ll respond within 24 hours.
+                  </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="contact-name" class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
+                      Your Name
+                    </label>
+                    <input
+                      id="contact-name"
+                      name="name"
+                      type="text"
+                      required
+                      autocomplete="name"
+                      placeholder="Alex Morgan"
+                      class="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-900/70 border border-gray-200 dark:border-gray-800 text-sm text-gray-950 dark:text-white placeholder:text-gray-400 focus:border-blue-600 dark:focus:border-blue-500 transition-colors"
+                    />
+                  </div>
+                  <div>
+                    <label for="contact-email" class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
+                      Email Address
+                    </label>
+                    <input
+                      id="contact-email"
+                      name="email"
+                      type="email"
+                      required
+                      autocomplete="email"
+                      placeholder="alex@company.com"
+                      class="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-900/70 border border-gray-200 dark:border-gray-800 text-sm text-gray-950 dark:text-white placeholder:text-gray-400 focus:border-blue-600 dark:focus:border-blue-500 transition-colors"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="contact-service" class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
+                    Service / Project Type
+                  </label>
+                  <select
+                    id="contact-service"
+                    name="service"
+                    class="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-900/70 border border-gray-200 dark:border-gray-800 text-sm text-gray-950 dark:text-white focus:border-blue-600 dark:focus:border-blue-500 transition-colors"
+                  >
+                    <option value="Landing Page">Landing Page</option>
+                    <option value="Figma to Code">Figma to Code</option>
+                    <option value="Web App / UI System">Web App / UI System</option>
+                    <option value="Website Refinement">Website Refinement</option>
+                    <option value="Full-time / Other">Full-time / Other</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="contact-message" class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
+                    Project Details
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows="4"
+                    required
+                    placeholder="Share your goals, timeline, or design links..."
+                    class="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-900/70 border border-gray-200 dark:border-gray-800 text-sm text-gray-950 dark:text-white placeholder:text-gray-400 focus:border-blue-600 dark:focus:border-blue-500 transition-colors resize-y"
+                  ></textarea>
+                </div>
+
+                <button
+                  id="contact-submit"
+                  type="submit"
+                  class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gray-950 dark:bg-blue-600 text-white font-semibold text-sm hover:bg-blue-600 dark:hover:bg-blue-500 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                >
+                  <span>Prepare Inquiry</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+                  </svg>
+                </button>
+
+                <div
+                  id="form-status"
+                  role="status"
+                  aria-live="polite"
+                  class="hidden text-xs rounded-xl p-4 border"
+                ></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-10 px-6 sm:px-10 lg:px-12 border-t border-gray-200/80 dark:border-gray-900 bg-white dark:bg-[#0a0d14]">
+      <div class="w-full max-w-[1440px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
         <div class="flex items-center gap-4">
-          <span
-            class="text-lg font-serif italic tracking-tighter dark:text-white"
-            ><span class="logo-k text-blue-600">K</span>. Megahed</span
-          >
-          <span
-            class="h-4 w-[1px] bg-gray-300 dark:bg-gray-800 hidden md:block"
-          ></span>
-          <span
-            class="text-[9px] font-mono uppercase tracking-[0.3em] text-gray-400"
-            >2026</span
-          >
+          <span class="text-lg font-serif italic tracking-tight text-gray-950 dark:text-white">
+            <span class="logo-k">K</span>. Megahed
+          </span>
+          <span class="h-4 w-[1px] bg-gray-300 dark:bg-gray-800 hidden md:block"></span>
+          <span class="font-mono text-xs text-gray-500 dark:text-gray-400">
+            © <span id="footer-year">2026</span> Khaled Megahed
+          </span>
         </div>
 
-        <div
-          class="flex gap-8 text-[10px] font-bold uppercase tracking-widest text-gray-500"
-        >
+        <nav aria-label="Footer navigation" class="flex flex-wrap justify-center gap-6 text-xs font-medium text-gray-600 dark:text-gray-400">
+          <a href="#home" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Home</a>
+          <a href="#about" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">About</a>
+          <a href="#projects" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Projects</a>
+          <a href="#services" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Services</a>
+          <a href="#contact" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Contact</a>
+        </nav>
+
+        <div class="flex gap-6 text-xs font-mono uppercase tracking-wider text-gray-500 dark:text-gray-400">
           <a
             href="https://github.com/Khaled-Megahed"
-            class="hover:text-blue-600 transition-colors"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
             >GitHub</a
           >
           <a
             href="https://www.linkedin.com/in/khaled-megahed0"
-            class="hover:text-blue-600 transition-colors"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
             >LinkedIn</a
           >
           <a
-            href="mailto:khaled00Megahed@gmail.com"
-            class="hover:text-blue-600 transition-colors"
+            href="mailto:khaled00megahed@gmail.com"
+            class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
             >Email</a
           >
         </div>
-
-        <p class="text-[9px] font-mono uppercase tracking-widest text-gray-400">
-          © All Rights Reserved
-        </p>
       </div>
     </footer>
+
+    <!-- Project Case Study Modal -->
+    <div
+      id="project-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      aria-hidden="true"
+      class="modal-backdrop"
+    >
+      <div class="modal-panel">
+        <div class="sticky top-0 z-10 flex items-center justify-between px-6 py-4 bg-white/90 dark:bg-[#0d111a]/90 backdrop-blur-md border-b border-gray-200/80 dark:border-gray-800">
+          <span id="modal-category" class="font-mono text-xs font-semibold uppercase tracking-[0.2em]"></span>
+          <button
+            id="modal-close"
+            type="button"
+            aria-label="Close project details"
+            class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <div class="overflow-hidden rounded-2xl aspect-[16/10] bg-gray-100 dark:bg-gray-900 border border-gray-200/70 dark:border-gray-800">
+            <img id="modal-image" src="" alt="" class="w-full h-full object-cover object-top" />
+          </div>
+
+          <div>
+            <h3 id="modal-title" class="font-serif italic text-4xl sm:text-5xl text-gray-950 dark:text-white mb-3"></h3>
+            <p id="modal-overview" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed"></p>
+          </div>
+
+          <div>
+            <h4 class="font-mono text-xs uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-3">
+              Key Highlights
+            </h4>
+            <ul id="modal-highlights" class="space-y-2 text-sm text-gray-700 dark:text-gray-300"></ul>
+          </div>
+
+          <div>
+            <h4 class="font-mono text-xs uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-3">
+              Stack &amp; Focus
+            </h4>
+            <div id="modal-stack" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div class="pt-4 border-t border-gray-200/80 dark:border-gray-800 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-3">
+              <a
+                id="modal-live-link"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gray-950 dark:bg-blue-600 text-white text-sm font-semibold hover:bg-blue-600 dark:hover:bg-blue-500 transition-colors"
+              >
+                <span>Visit Live Demo</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a
+                id="modal-github-link"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-100 text-sm font-semibold hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+              >
+                <span>View Source on GitHub</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <button
+              id="modal-close-secondary"
+              type="button"
+              class="px-5 py-2.5 rounded-xl border border-gray-200 dark:border-gray-800 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Command Palette (Ctrl+K / Cmd+K) -->
+    <div
+      id="command-palette"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Command palette"
+      aria-hidden="true"
+      class="modal-backdrop"
+    >
+      <div class="cmd-panel">
+        <div class="flex items-center gap-3 px-4 py-3.5 border-b border-gray-200/80 dark:border-gray-800">
+          <svg class="w-4 h-4 text-gray-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path stroke-linecap="round" d="M21 21l-4.35-4.35" />
+          </svg>
+          <input
+            id="cmd-input"
+            type="text"
+            autocomplete="off"
+            placeholder="Jump to section, open project, or run action..."
+            aria-label="Search commands"
+            class="w-full bg-transparent text-sm text-gray-950 dark:text-white placeholder:text-gray-400 focus:outline-none"
+          />
+          <button
+            id="cmd-close"
+            type="button"
+            aria-label="Close command palette"
+            class="font-mono text-[10px] px-2 py-1 rounded-md bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
+          >
+            ESC
+          </button>
+        </div>
+
+        <div id="cmd-list" role="listbox" class="max-h-80 overflow-y-auto p-2 space-y-1"></div>
+
+        <div class="px-4 py-2.5 border-t border-gray-200/80 dark:border-gray-800 bg-gray-50/70 dark:bg-gray-900/50 flex items-center justify-between text-[11px] font-mono text-gray-500 dark:text-gray-400">
+          <span>↑↓ Navigate · ↵ Select</span>
+          <span>Esc Close</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button
+      id="back-to-top"
+      type="button"
+      aria-label="Back to top"
+      class="fixed bottom-6 right-6 z-40 inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/90 dark:bg-[#0d111a]/90 backdrop-blur-md border border-gray-200 dark:border-gray-800 text-gray-800 dark:text-gray-200 shadow-lg opacity-0 pointer-events-none translate-y-3 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-300"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+      </svg>
+    </button>
+
+    <!-- Toast Notification -->
+    <div id="toast" role="status" aria-live="polite" class="toast-pill">
+      <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toast-message">Copied to clipboard</span>
+    </div>
+
     <script type="module" src="./src/script.js"></script>
   </body>
 </html>
