@@ -291,7 +291,7 @@ function createProjectCard(project) {
   // Image container
   const mediaWrap = document.createElement("div");
   mediaWrap.className = isFeatured
-    ? "w-full h-full lg:col-span-7 overflow-hidden bg-gray-100 dark:bg-gray-900 aspect-[16/10] lg:aspect-auto lg:min-h-[380px]"
+    ? "w-full h-full lg:col-span-7 overflow-hidden bg-gray-100 dark:bg-gray-900 aspect-[16/10] lg:aspect-auto lg:min-h-[300px]"
     : "w-full overflow-hidden bg-gray-100 dark:bg-gray-900 aspect-[16/10]";
 
   const img = document.createElement("img");
@@ -305,8 +305,8 @@ function createProjectCard(project) {
   // Card body
   const body = document.createElement("div");
   body.className = isFeatured
-    ? "lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col"
-    : "p-6 sm:p-7 flex flex-col flex-1";
+    ? "lg:col-span-5 p-6 sm:p-7 flex flex-col"
+    : "p-5 sm:p-6 flex flex-col flex-1";
 
   if (isFeatured) {
     const badgeRow = document.createElement("div");
@@ -327,7 +327,7 @@ function createProjectCard(project) {
 
   const titleEl = document.createElement("h3");
   titleEl.className = isFeatured
-    ? "mb-3 font-serif italic text-4xl sm:text-5xl leading-[1.02] text-gray-950 dark:text-white"
+    ? "mb-2.5 font-serif italic text-3xl sm:text-[2.15rem] leading-[1.05] text-gray-950 dark:text-white"
     : "card-title";
   titleEl.textContent = project.title;
 

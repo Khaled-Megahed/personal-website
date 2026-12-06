@@ -96,11 +96,11 @@
   }
 
   .card-title {
-    @apply mb-2.5 font-serif italic text-3xl sm:text-4xl leading-[1.02] text-gray-950 dark:text-white;
+    @apply mb-2 font-serif italic text-2xl sm:text-[1.85rem] leading-[1.06] text-gray-950 dark:text-white;
   }
 
   .card-description {
-    @apply mb-5 text-sm leading-relaxed text-gray-600 dark:text-gray-300;
+    @apply mb-4 text-sm leading-relaxed text-gray-600 dark:text-gray-300;
   }
 
   .badge {
